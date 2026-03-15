@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block topbar_title %}Närvaro{% endblock %}
+
+{% block fab %}
+  <a href="{{ url_for('narvaro_ny') }}" class="fab" title="Registrera träning">＋</a>
+{% endblock %}
+
+{% block content %}
+
+  {% if narvaro %}
+    <p class="section-title">{{ narvaro | length }} träningspass</p>
+    {% for p in narvaro | reverse %}
+      <div class="pass-kort">
+        <div class="pass-head">
+          <span class="pass-datum">{{ p.datum }}</span>
+          <span class="pass-badge">{{ p.narvarande | length }} spelare</span>
+        </div>
+        <div class="pass-namn">
+          {% if p.narvarande %}
+            {{ p.narvarande | join(", ") }}
+          {% else %}
+            <em>Ingen närvaro registrerad</em>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+
+  {% else %}
+    <div class="empty">
+      <div class="icon">📋</div>
+      <p>Inga träningar registrerade än.<br>Tryck på <strong>＋</strong> för att lägga till.</p>
+    </div>
+  {% endif %}
+
+{% endblock %}

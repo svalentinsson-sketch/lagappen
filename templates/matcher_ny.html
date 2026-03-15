@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block topbar_title %}Ny match{% endblock %}
+
+{% block content %}
+
+  <a href="{{ url_for('matcher') }}" class="back-link">← Tillbaka</a>
+
+  <form method="POST" action="{{ url_for('matcher_ny') }}">
+
+    <div class="form-group">
+      <label for="datum">Datum</label>
+      <input type="date" id="datum" name="datum"
+             value="{{ today }}"
+             required>
+    </div>
+
+    <div class="form-group">
+      <label for="motstandare">Motståndare</label>
+      <input type="text" id="motstandare" name="motstandare"
+             placeholder="t.ex. IK Brage" required autocomplete="off">
+    </div>
+
+    {% if spelare %}
+      <p class="section-title">Mål per spelare</p>
+
+      {% for s in spelare %}
+        <div class="mal-row">
+          <div class="mal-namn">{{ s.namn }}</div>
+          <input type="number" name="mal_{{ s.namn }}"
+                 value="0" min="0" max="20">
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn-primary" style="margin-top:20px">
+        Spara match ✓
+      </button>
+
+    {% else %}
+      <div class="empty">
+        <div class="icon">👧</div>
+        <p>Inga spelare registrerade. Gå till <strong>Spelare</strong> först.</p>
+      </div>
+    {% endif %}
+
+  </form>
+
+{% endblock %}

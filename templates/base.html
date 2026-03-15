@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2d6a4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Lagappen ⚽</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <span>⚽</span>
+    <h1>{% block topbar_title %}Lagappen{% endblock %}</h1>
+    {% block topbar_extra %}{% endblock %}
+  </header>
+
+  <!-- Flashmeddelanden -->
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% if msgs %}
+      <ul class="flash-list">
+        {% for kategori, meddelande in msgs %}
+          <li class="flash {{ kategori }}">
+            {{ '✓' if kategori == 'ok' else '!' }} {{ meddelande }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Sidinnehåll -->
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FAB (visas på listsidor) -->
+  {% block fab %}{% endblock %}
+
+  <!-- Bottennavigering -->
+  <nav class="bottom-nav">
+    <a href="{{ url_for('statistik') }}"
+       class="nav-item {% if request.endpoint == 'statistik' %}active{% endif %}">
+      <span class="nav-icon">📊</span>
+      <span>Statistik</span>
+    </a>
+    <a href="{{ url_for('spelare') }}"
+       class="nav-item {% if request.endpoint in ('spelare',) %}active{% endif %}">
+      <span class="nav-icon">👧</span>
+      <span>Spelare</span>
+    </a>
+    <a href="{{ url_for('narvaro') }}"
+       class="nav-item {% if request.endpoint in ('narvaro', 'narvaro_ny') %}active{% endif %}">
+      <span class="nav-icon">📋</span>
+      <span>Närvaro</span>
+    </a>
+    <a href="{{ url_for('matcher') }}"
+       class="nav-item {% if request.endpoint in ('matcher', 'matcher_ny') %}active{% endif %}">
+      <span class="nav-icon">🏆</span>
+      <span>Matcher</span>
+    </a>
+  </nav>
+
+</body>
+</html>

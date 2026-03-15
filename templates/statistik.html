@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block topbar_title %}Statistik{% endblock %}
+{% block topbar_extra %}
+  <span class="badge">F17–19</span>
+{% endblock %}
+
+{% block content %}
+
+  <!-- Snabbsiffror -->
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="num">{{ antal_traning }}</div>
+      <div class="lbl">Träningar</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">{{ antal_matcher }}</div>
+      <div class="lbl">Matcher</div>
+    </div>
+  </div>
+
+  <!-- Toppskytt -->
+  {% if toppskytt %}
+  <div class="toppskytt">
+    <div class="icon">⭐</div>
+    <div class="info">
+      <div class="lbl">Toppskytt</div>
+      <div class="namn">{{ toppskytt.namn }}</div>
+      <div class="mal">{{ toppskytt.mal }} mål</div>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Spelarlista med närvaro & mål -->
+  {% if stats %}
+    <p class="section-title">Spelare</p>
+    <div class="spelare-lista">
+    {% for s in stats %}
+      <div class="speler-rad">
+        <div class="avatar">{{ s.namn[0].upper() }}</div>
+        <div class="info">
+          <div class="namn">{{ s.namn }}</div>
+          <div class="meta">
+            Närvaro: {{ s.narvaro_antal }}/{{ antal_traning }}
+            &nbsp;·&nbsp; Mål: {{ s.mal }}
+          </div>
+          <div class="narvaro-bar-wrap">
+            <div class="narvaro-bar">
+              <div class="narvaro-bar-fill"
+                   style="width: {{ s.narvaro_procent }}%"></div>
+            </div>
+          </div>
+        </div>
+        <strong style="color: var(--green); font-size: 1rem; flex-shrink:0">
+          {{ s.narvaro_procent }}%
+        </strong>
+      </div>
+    {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="empty">
+      <div class="icon">⚽</div>
+      <p>Inga spelare än. Gå till <strong>Spelare</strong> för att lägga till.</p>
+    </div>
+  {% endif %}
+
+{% endblock %}

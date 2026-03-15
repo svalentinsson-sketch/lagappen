@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block topbar_title %}Ny träning{% endblock %}
+
+{% block content %}
+
+  <a href="{{ url_for('narvaro') }}" class="back-link">← Tillbaka</a>
+
+  <form method="POST" action="{{ url_for('narvaro_ny') }}">
+
+    <div class="form-group">
+      <label for="datum">Datum</label>
+      <input type="date" id="datum" name="datum"
+             value="{{ today }}"
+             required>
+    </div>
+
+    {% if spelare %}
+      <p class="section-title">Kryssa i vilka som var med</p>
+
+      {% for s in spelare %}
+        <label class="check-row">
+          <input type="checkbox" name="narvarande" value="{{ s.namn }}" checked>
+          <span class="check-naam">{{ s.namn }}</span>
+          <span class="check-ar">{{ s.fodelseår }}</span>
+        </label>
+      {% endfor %}
+
+      <button type="submit" class="btn-primary" style="margin-top:20px">
+        Spara träning ✓
+      </button>
+
+    {% else %}
+      <div class="empty">
+        <div class="icon">👧</div>
+        <p>Inga spelare registrerade. Gå till <strong>Spelare</strong> först.</p>
+      </div>
+    {% endif %}
+
+  </form>
+
+{% endblock %}

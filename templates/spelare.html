@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block topbar_title %}Spelare{% endblock %}
+
+{% block content %}
+
+  <!-- Lägg till-formulär -->
+  <div class="card">
+    <p class="card-title">Lägg till spelare</p>
+    <form method="POST" action="{{ url_for('lagg_till_spelare_route') }}">
+      <div class="form-group">
+        <label for="namn">Namn</label>
+        <input type="text" id="namn" name="namn"
+               placeholder="Förnamn Efternamn" required autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label for="fodelseår">Födelseår</label>
+        <select id="fodelseår" name="fodelseår" required>
+          <option value="">Välj år…</option>
+          <option value="2017">2017</option>
+          <option value="2018">2018</option>
+          <option value="2019">2019</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Lägg till ＋</button>
+    </form>
+  </div>
+
+  <!-- Spelarlista -->
+  {% if spelare %}
+    <p class="section-title">{{ spelare | length }} spelare</p>
+    <div class="spelare-lista">
+    {% for s in spelare %}
+      <div class="speler-rad">
+        <div class="avatar">{{ s.namn[0].upper() }}</div>
+        <div class="info">
+          <div class="namn">{{ s.namn }}</div>
+          <div class="meta">Född {{ s.fodelsear }}</div>
+        </div>
+        <form method="POST"
+              action="{{ url_for('ta_bort_spelare_route', namn=s.namn) }}"
+              onsubmit="return confirm('Ta bort {{ s.namn }}?')">
+          <button type="submit" class="btn-danger" title="Ta bort">✕</button>
+        </form>
+      </div>
+    {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="empty">
+      <div class="icon">👧</div>
+      <p>Inga spelare ännu. Lägg till den första spelaren ovan!</p>
+    </div>
+  {% endif %}
+
+{% endblock %}

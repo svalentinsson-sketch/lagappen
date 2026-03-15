@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block topbar_title %}Matcher{% endblock %}
+
+{% block fab %}
+  <a href="{{ url_for('matcher_ny') }}" class="fab" title="Registrera match">＋</a>
+{% endblock %}
+
+{% block content %}
+
+  {% if matcher %}
+    <p class="section-title">{{ matcher | length }} matcher</p>
+    {% for m in matcher | reverse %}
+      {% set totalt = m.mal.values() | sum %}
+      <div class="match-kort">
+        <div class="match-head">
+          <span class="match-mot">{{ m.motstandare }}</span>
+          <span class="match-mal-badge">⚽ {{ totalt }}</span>
+        </div>
+        <div class="match-datum">{{ m.datum }}</div>
+        {% if m.mal %}
+          <div class="match-skyttar" style="margin-top:6px">
+            {% for namn, antal in m.mal.items() %}
+              {{ namn }} ({{ antal }}){% if not loop.last %}, {% endif %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="match-skyttar" style="margin-top:6px"><em>Inga mål</em></div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+  {% else %}
+    <div class="empty">
+      <div class="icon">🏆</div>
+      <p>Inga matcher registrerade än.<br>Tryck på <strong>＋</strong> för att lägga till.</p>
+    </div>
+  {% endif %}
+
+{% endblock %}

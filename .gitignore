@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Gamla CLI-filer (ersatta av Flask-appen)
+lagappen.py
+data.py
+spelare.py
+narvaro.py
+mal.py
+statistik.py
+
+# Lokal databas och gamla JSON-filer
+*.db
+*.json
+
+# Miljövariabler
+.env
+
+# Editorer
+.DS_Store
+.vscode/
